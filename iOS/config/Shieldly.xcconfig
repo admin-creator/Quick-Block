@@ -1,0 +1,9 @@
+// Change these for your Apple account and server. Nothing here is secret.
+SHIELDLY_BUNDLE_ID = com.example.shieldly
+DEVELOPMENT_TEAM =
+// "//" starts a comment in xcconfig files, hence the $() trick.
+SHIELDLY_API_BASE_URL = http:/$()/localhost:8787
+SHIELDLY_SUPPORT_EMAIL =
+// Use the same $() form for https URLs.
+SHIELDLY_PRIVACY_URL =
+SHIELDLY_TERMS_URL =
