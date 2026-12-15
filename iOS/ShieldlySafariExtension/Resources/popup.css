@@ -1,0 +1,4 @@
+:root { color-scheme: light dark; }
+body { font: -apple-system-body, system-ui; font-family: -apple-system, system-ui, sans-serif; min-width: 260px; padding: 12px; margin: 0; }
+h1 { font-size: 1.2rem; margin: 0 0 12px; }
+label { display: flex; gap: 8px; align-items: center; min-height: 44px; }

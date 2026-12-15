@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "default_locale": "en",
+  "name": "__MSG_name__",
+  "description": "__MSG_description__",
+  "version": "1.0",
+  "icons": { "48": "images/icon-48.png", "96": "images/icon-96.png", "128": "images/icon-128.png", "256": "images/icon-256.png", "512": "images/icon-512.png" },
+  "permissions": ["declarativeNetRequest"],
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "ads_trackers", "enabled": true, "path": "rules.json" }]
+  },
+  "action": { "default_popup": "popup.html", "default_icon": { "48": "images/icon-48.png", "96": "images/icon-96.png" } }
+}
