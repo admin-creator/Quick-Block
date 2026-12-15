@@ -1,0 +1,29 @@
+:root { color-scheme: light dark; --bg:#f5f7f8; --card:#fff; --ink:#14212b; --muted:#5b6b78; --line:#d5dde3; --accent:#0b6e6e; --bad:#b3261e; --ok:#1e6b3a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#10161b; --card:#182129; --ink:#e8eef2; --muted:#9fb0bd; --line:#2c3a45; --accent:#4cc2bd; --bad:#ff8a80; --ok:#7fd69b; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid var(--line); background: var(--card); }
+h1 { font-size: 18px; margin: 0; } h2 { font-size: 20px; } h3 { font-size: 15px; margin: 0 0 8px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+main { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
+#status { max-width: 960px; margin: 12px auto; padding: 0 16px; min-height: 1.5em; color: var(--ok); }
+#status.error { color: var(--bad); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.spread { justify-content: space-between; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.muted { color: var(--muted); }
+.badge { border: 1px solid var(--line); border-radius: 99px; padding: 0 10px; font-size: 12px; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+input, select, textarea { width: 100%; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+[aria-invalid="true"] { border-color: var(--bad); }
+.field-error { color: var(--bad); font-size: 13px; }
+button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--card); }
+button.danger { color: var(--bad); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.preview .price { font-size: 22px; font-weight: 700; }
+.changed { outline: 2px solid var(--accent); }
