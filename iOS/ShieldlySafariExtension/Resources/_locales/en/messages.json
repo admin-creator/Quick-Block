@@ -1,0 +1,7 @@
+{
+  "name": { "message": "Shieldly" },
+  "description": { "message": "Blocks a starter list of ad and tracker domains in Safari only." },
+  "toggle": { "message": "Block ads and trackers" },
+  "scope": { "message": "Safari only. Other apps are not affected." },
+  "error": { "message": "The setting could not be changed." }
+}
