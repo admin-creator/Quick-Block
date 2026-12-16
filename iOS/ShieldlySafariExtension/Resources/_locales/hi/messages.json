@@ -1,0 +1,7 @@
+{
+  "name": { "message": "Shieldly" },
+  "description": { "message": "केवल Safari में कुछ विज्ञापन और ट्रैकर डोमेन रोकता है।" },
+  "toggle": { "message": "विज्ञापन और ट्रैकर रोकें" },
+  "scope": { "message": "केवल Safari। अन्य ऐप्स पर कोई असर नहीं।" },
+  "error": { "message": "सेटिंग बदली नहीं जा सकी।" }
+}
