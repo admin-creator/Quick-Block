@@ -17,19 +17,26 @@ jobs:
           sudo xcode-select -s "$XCODE"
           xcodebuild -version
 
+      - name: Find the Xcode project
+        run: |
+          PROJ=$(find . -name 'Shieldly.xcodeproj' -not -path '*/node_modules/*' | head -1)
+          echo "Project: $PROJ"
+          test -n "$PROJ" || { echo "Shieldly.xcodeproj not found. Files in repo:"; find . -maxdepth 3 -not -path './.git/*' | head -50; exit 1; }
+          echo "PROJ=$PROJ" >> "$GITHUB_ENV"
+
       - name: Unit tests on an iPhone simulator
         run: |
           set -o pipefail
           DEVICE=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+[A-Za-z ]*' | sed 's/ *$//' | sort -u | head -1)
           echo "Simulator: $DEVICE"
-          xcodebuild test -project ios/Shieldly.xcodeproj -scheme Shieldly \
+          xcodebuild test -project "$PROJ" -scheme Shieldly \
             -destination "platform=iOS Simulator,name=$DEVICE" \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log | tail -n 60
 
       - name: Build unsigned app for sideloading
         run: |
           set -o pipefail
-          xcodebuild build -project ios/Shieldly.xcodeproj -scheme Shieldly \
+          xcodebuild build -project "$PROJ" -scheme Shieldly \
             -configuration Release -sdk iphoneos -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO 2>&1 | tee build.log | tail -n 30
           mkdir Payload && cp -R build/Build/Products/Release-iphoneos/Shieldly.app Payload/
