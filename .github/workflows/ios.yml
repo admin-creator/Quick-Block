@@ -6,7 +6,7 @@ on:
 jobs:
   ios:
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -23,15 +23,34 @@ jobs:
           echo "Project: $PROJ"
           test -n "$PROJ" || { echo "Shieldly.xcodeproj not found. Files in repo:"; find . -maxdepth 3 -not -path './.git/*' | head -50; exit 1; }
           echo "PROJ=$PROJ" >> "$GITHUB_ENV"
+          xcodebuild -list -project "$PROJ" || true
+
+      - name: Compile app, extension and tests
+        run: |
+          set +e
+          xcodebuild build-for-testing -project "$PROJ" -scheme Shieldly \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build-sim \
+            CODE_SIGNING_ALLOWED=NO > compile.log 2>&1
+          STATUS=$?
+          echo "xcodebuild exit code: $STATUS"
+          if [ $STATUS -ne 0 ]; then
+            echo "---- first lines ----"; head -n 40 compile.log
+            echo "---- errors ----"; grep -E "error:|Unable to|Ineligible|invalid" compile.log | sort -u | head -n 60
+          fi
+          exit $STATUS
 
       - name: Unit tests on an iPhone simulator
         run: |
-          set -o pipefail
-          DEVICE=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+[A-Za-z ]*' | sed 's/ *$//' | sort -u | head -1)
-          echo "Simulator: $DEVICE"
-          xcodebuild test -project "$PROJ" -scheme Shieldly \
-            -destination "platform=iOS Simulator,name=$DEVICE" \
-            CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log | tail -n 60
+          UDID=$(xcrun simctl list devices available | grep -E '^ +iPhone [0-9]+ \(' | tail -1 | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}')
+          echo "Simulator id: $UDID"
+          set +e
+          xcodebuild test -project "$PROJ" -scheme Shieldly -destination "id=$UDID" \
+            -derivedDataPath build-sim CODE_SIGNING_ALLOWED=NO > test.log 2>&1
+          STATUS=$?
+          echo "xcodebuild exit code: $STATUS"
+          grep -E "Test Case .*(passed|failed)|Executed|error:" test.log | tail -n 60
+          if [ $STATUS -ne 0 ]; then echo "---- first lines ----"; head -n 40 test.log; fi
+          exit $STATUS
 
       - name: Build unsigned app for sideloading
         run: |
@@ -47,7 +66,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: shieldly-build
+          if-no-files-found: ignore
           path: |
+            compile.log
             test.log
             build.log
             Shieldly-unsigned.ipa
